@@ -1,0 +1,25 @@
+import java.util.Arrays;
+public class Leetcode88 {
+    public static void main(String[] args) {
+        int[] nums1 = new int[]{};
+        int[] nums2 = new int[]{1};
+        int m = 0, n = 1; 
+        int i = 0, j = 0, k = 0;
+        int[] temp = new int[m + n];
+        while (i < m && j < n) {
+            if (nums1[i] < nums2[j]) {
+                temp[k++] = nums1[i++];
+            } else {
+                temp[k++] = nums2[j++];
+            }
+        }
+        while (i < m) {
+            temp[k++] = nums1[i++];
+        }
+        while (j < n) {
+            temp[k++] = nums2[j++];
+        }
+        nums1 = temp.clone();
+        System.out.println(Arrays.toString(nums1));
+    }
+}
